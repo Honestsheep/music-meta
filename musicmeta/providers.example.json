@@ -1,0 +1,220 @@
+{
+  "_readme": [
+    "这是数据源配置模板。复制成 providers.local.json 后填入真实地址即可使用。",
+    "仓库里只有这个模板，不含任何第三方接口地址；providers.local.json 已被 .gitignore 排除。",
+    "每个 provider 描述一条完整链路：search（搜索列表）→ resolve（可选，换一次凭据）→ download（取内容）。",
+    "占位符 {query} {title} {artist} 以及 search/resolve 的 carry 里定义的键，会被自动 URL 编码后替换；键名加 _raw 后缀表示不编码。",
+    "kind 取 lyric 或 cover；download.decoder 取 base64-lrc / text / binary。",
+    "playlists 段用于本地生成歌单（不联网）：字段内是 OR，字段之间是 AND，空列表表示不限制。",
+    "可用字段：genre_any / artist_any / album_any / title_any / path_any / exclude_*_any、lang(zh|non-zh|any)、year_min、year_max、genre_missing。",
+    "流派靠标签判断，库里 genre 为空时风格类歌单会是 0 首——先用 genre 命令或别的工具把流派补上，或者只用 lang 这类不依赖流派的规则。",
+    "artist_genre_file 指向歌手风格表（CSV：歌手,风格），用来补库里 genre 标签缺失；可放在程序旁边，相对路径按当前目录解析。"
+  ],
+  "version": 1,
+  "defaults": {
+    "sleep": 1.2,
+    "timeout": 15
+  },
+  "selftest": {
+    "title": "晴天",
+    "artist": "周杰伦"
+  },
+  "providers": [
+    {
+      "id": "lyric-example",
+      "kind": "lyric",
+      "enabled": false,
+      "priority": 1,
+      "query": "{title} {artist}",
+      "search": {
+        "url": "https://your-lyric-source.example.com/search?keyword={query}&limit=10",
+        "items": "data.list",
+        "title": "name",
+        "artist": "singer"
+      },
+      "download": {
+        "url": "https://your-lyric-source.example.com/lrc?id={id}",
+        "field": "content",
+        "decoder": "base64-lrc"
+      },
+      "score": {
+        "title_min": 0.62,
+        "artist_bonus": 0.2,
+        "threshold": 1.0
+      }
+    },
+    {
+      "id": "cover-example",
+      "kind": "cover",
+      "enabled": false,
+      "priority": 1,
+      "query": "{title} {artist}",
+      "search": {
+        "url": "https://your-cover-source.example.com/search?w={query}",
+        "items": "data.songs",
+        "title": "songname",
+        "artist": "singer.name",
+        "carry": {
+          "album": "album_id"
+        }
+      },
+      "download": {
+        "url": "https://your-cover-source.example.com/cover/{album}.jpg",
+        "decoder": "binary"
+      },
+      "score": {
+        "title_min": 0.6,
+        "artist_bonus": 0.2,
+        "threshold": 1.15
+      }
+    }
+  ],
+  "playlists": {
+    "out_dir": "Playlists",
+    "relative": true,
+    "title_format": "{artist} - {title}",
+    "min_count": 5,
+    "lists": [
+      {
+        "name": "华语",
+        "match": {
+          "lang": "zh",
+          "exclude_title_any": [
+            "伴奏",
+            "纯音乐",
+            "instrumental",
+            "karaoke"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "欧美",
+        "match": {
+          "lang": "non-zh",
+          "exclude_title_any": [
+            "instrumental",
+            "karaoke"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "民谣",
+        "match": {
+          "genre_any": [
+            "folk",
+            "民谣",
+            "乡村",
+            "country",
+            "singer-songwriter"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "流行",
+        "match": {
+          "genre_any": [
+            "pop",
+            "流行",
+            "流行音乐"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "摇滚",
+        "match": {
+          "genre_any": [
+            "rock",
+            "摇滚",
+            "metal",
+            "金属",
+            "punk",
+            "朋克",
+            "grunge"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "电子",
+        "match": {
+          "genre_any": [
+            "electronic",
+            "electronica",
+            "edm",
+            "dance",
+            "house",
+            "techno",
+            "trance",
+            "电子"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "爵士",
+        "match": {
+          "genre_any": [
+            "jazz",
+            "爵士",
+            "blues",
+            "蓝调",
+            "bossa"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "古典",
+        "match": {
+          "genre_any": [
+            "classical",
+            "古典",
+            "baroque",
+            "巴洛克",
+            "opera",
+            "歌剧",
+            "symphony"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "嘻哈",
+        "match": {
+          "genre_any": [
+            "hip-hop",
+            "hiphop",
+            "rap",
+            "说唱",
+            "嘻哈"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "欧美流行",
+        "match": {
+          "lang": "non-zh",
+          "genre_any": [
+            "pop",
+            "流行"
+          ]
+        },
+        "sort": "artist"
+      },
+      {
+        "name": "经典老歌",
+        "match": {
+          "year_max": 1999,
+          "lang": "zh"
+        },
+        "sort": "year"
+      }
+    ],
+    "artist_genre_file": "artists.csv"
+  }
+}

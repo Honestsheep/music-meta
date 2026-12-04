@@ -1,0 +1,23 @@
+name: 功能建议
+description: 想要新的解码方式、打分策略、输出格式
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本项目的边界很窄：**只做本地文件的元数据补全，不碰播放、不做曲库服务、不内置任何接口地址。**
+        超出这个边界的需求（比如「内置某个平台的源」）不会做，提了也会关掉。
+
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想解决什么问题
+      description: 说场景，不用说实现
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的做法（可选）
+      description: 如果涉及配置结构，可以给出你希望的 JSON 形状

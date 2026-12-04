@@ -1,0 +1,63 @@
+name: Bug 报告
+description: 程序报错、跑不出结果、写坏了标签
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **请不要在 issue 里粘贴任何第三方接口地址、抓取到的歌词或封面文件。**
+        需要描述数据源问题时，只写「结构」：几步请求、返回什么形状的 JSON、哪个字段对不上。
+        贴地址的 issue 会被直接删除，这不是态度问题，是这个项目能不能继续存在的前提。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你执行了什么命令、期望什么结果、实际得到什么
+      placeholder: |
+        ./music_meta lyrics --root /music
+        期望补歌词，实际每首都报 miss
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 完整输出
+      description: 请把终端输出原样贴上来（记得先自查有没有地址、cookie、账号信息）
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 运行 `music_meta --version` 的结果
+      placeholder: 3.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - 源码运行（python3 music_meta.py）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: 出问题的文件格式
+      multiple: true
+      options:
+        - FLAC
+        - MP3
+        - M4A
+        - WAV
+        - 其他

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# 本地配置：可能含你自己的数据源，绝不入库
+providers.local.json
+providers.test.json
+providers*.json.bak*
+
+# 本地数据
+*.m3u8
+*.lrc
+*.csv
+!artists.example.csv
+未命中*.csv
+未分类*.csv
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
