@@ -24,3 +24,6 @@ providers*.json.bak*
 .idea/
 .vscode/
 *.swp
+
+# macOS 在非 HFS 卷上产生的 AppleDouble 文件
+._*
