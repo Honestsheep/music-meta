@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: 数据源怎么配？先看 README
-    url: https://github.com/your-name/music-meta#数据源配置
+    url: https://github.com/Honestsheep/music-meta#数据源配置
     about: 仓库不含任何接口地址，配置方法、字段含义、decoder 写法都在 README 里。请不要在 issue 里求地址。
